@@ -19,7 +19,8 @@
 - Host: github.com
 - URL: https://github.com/projectdiscovery/nuclei
 - Linked from: product, project_cve, published_package, security_fixes
-- Checked, none or zero: contributors total, secret leaks total, secret leaks
+- Contributors total: not reported by this scan (GitHub lists more than 300)
+- Checked, none or zero: secret leaks total, secret leaks
 
 ## Findings
 
@@ -34,7 +35,7 @@
 - Dependencies with upstream findings: 149
 - Libraries: 1
 - Published packages: 1
-- Checked, none or zero: imprecise dependencies, active secret leaks, unconfirmed secret leaks, revoked secret leaks, contributors with leak, contributors with write access, upstream maintainers with leak, reported exploited vulns, public exploit vulns
+- Checked, none or zero: imprecise dependencies, active secret leaks, unconfirmed secret leaks, revoked secret leaks, contributors with leak, upstream maintainers with leak, reported exploited vulns, public exploit vulns
 
 ## Scan
 
@@ -78,20 +79,20 @@
 - Analysed at: 2026-12-04T19:03:47Z
 - Commit SHA: a716951fdc2b24e184016852681941beacd036e6
 - Commits analysed: 212
-- Fixes: 20
-- First fix date: 2024-03-01
+- Fixes: 26
+- First fix date: 2023-07-14
 - Last fix date: 2026-11-09
-- Fixes last 12 months: 18
-- Severity estimated: 11
-- Linked advisories: 9
-- Silent fixes: 11
+- Fixes last 12 months: 23
+- Severity estimated: 15
+- Linked advisories: 11
+- Silent fixes: 15
 - Repeat fixes: 1
 - Same fix copies: 1
 - Checked, none or zero: partial history
 
 ### By severity
 
-- High: 14
+- High: 20
 - Medium: 6
 - Checked, none or zero: critical, low
 
@@ -99,17 +100,23 @@
 
 | Vuln class | Fixes |
 |---|---|
-| SSRF | 6 |
-| Code Execution | 5 |
-| Signature Verification Bypass | 3 |
-| Arbitrary File Access | 2 |
+| SSRF | 7 |
+| Code Execution | 6 |
+| Signature Verification Bypass | 4 |
+| Arbitrary File Access | 3 |
 | Certificate Validation Bypass | 1 |
+| Information Disclosure | 1 |
+| Path Traversal | 1 |
+| Denial of Service | 1 |
+| Sandbox Escape | 1 |
+| SQL Injection | 1 |
 
 ### Recurring files
 
 | File | Fixes | Classes | Last fix |
 |---|---|---|---|
-| pkg/protocols/common/protocolstate/headless.go | 2 | SSRF | 2026-11-03 |
+| pkg/protocols/common/protocolstate/headless.go | 3 | SSRF | 2026-11-03 |
+| pkg/fuzz/execute.go | 2 | Code Execution | 2026-11-05 |
 
 ## Project cves
 
@@ -117,7 +124,7 @@
 - High: 6
 - Last 12 months: 8
 - Newest: 2026-09-22
-- Newest cve: CVE-2026-76802
+- Newest cve: CVE-2026-76805
 - Checked, none or zero: critical, known exploited, vulncheck known exploited
 
 ## Attack surface
@@ -135,7 +142,9 @@
 ### Who can change
 
 - Dependencies with upstream findings: 149
-- Checked, none or zero: contributors with leak, contributors with write access, leaked push access, active secret leaks, upstream maintainers with leak, malicious package
+- Pushers: 24 (repository metadata)
+- Contributors with write access: not reported by this scan
+- Checked, none or zero: contributors with leak, leaked push access, active secret leaks, upstream maintainers with leak, malicious package
 
 ### Reach
 
@@ -160,6 +169,8 @@
 - Checked, none or zero: known exploited vulns, known exploited vulns ransomware, reported exploited vulns, public exploit vulns
 
 ## Dependencies
+
+The 2 vulnerable runtime dependencies counted above are `golang.org/x/net@v0.63.0` (fixed in `v0.64.0`, GO-2026-7051 and GO-2026-7052) and `github.com/gobwas/ws@v1.4.0` (fixed in `v1.5.0`, GO-2026-6940). The table below lists only the first 50 of 454 modules in alphabetical order.
 
 Same in every row:
 - Ecosystem: go
@@ -247,14 +258,19 @@ Same in every row:
 | 58ca1b55bdfb8c61f04d5a8d9245301b1b36971e | https://github.com/projectdiscovery/nuclei/commit/58ca1b55bdfb8c61f04d5a8d9245301b1b36971e | 2026-11-09 | fix(templates): verify signatures instead of trusting cached verdicts (#7663) | Signature Verification Bypass | CWE-347 | high | estimate | classifier | pkg/templates/compile.go | none | first_seen | — | no | — |
 | 875b2293135f59b382ea7f531ded63fcb77d9ff8 | https://github.com/projectdiscovery/nuclei/commit/875b2293135f59b382ea7f531ded63fcb77d9ff8 | 2026-11-06 | fix(http): read annotations only before the request line (#8062) | SSRF | CWE-918 | high | estimate | classifier | pkg/protocols/http/raw/raw.go | none | first_seen | — | no | — |
 | 9b519d2264d9497e5c702a3a309eb062068df789 | https://github.com/projectdiscovery/nuclei/commit/9b519d2264d9497e5c702a3a309eb062068df789 | 2026-11-05 | fix(http): render self-contained raw requests once (#8059) | SSRF | CWE-918 | high | estimate | classifier | pkg/protocols/http/build_request.go | none | first_seen | — | no | — |
+| 4fed40f75a57c7c414aac62d213d772cc3f430d3 | https://github.com/projectdiscovery/nuclei/commit/4fed40f75a57c7c414aac62d213d772cc3f430d3 | 2026-11-05 | fix(fuzz): stop re-rendering evaluated template variables (#8057) | Code Execution | CWE-94 | high | estimate | classifier | pkg/fuzz/execute.go | none | first_seen | — | no | — |
+| 82d5a8acc2c756394c7fa92eae08b41330e89d69 | https://github.com/projectdiscovery/nuclei/commit/82d5a8acc2c756394c7fa92eae08b41330e89d69 | 2026-11-04 | exporters: verify TLS certificates (#8042) | Certificate Validation Bypass | CWE-295 | high | estimate | classifier | pkg/reporting/exporters/es/elasticsearch.go | none | first_seen | — | no | — |
 | 22aedebe5d9c128988d57cc9623b9828cbe58e80 | https://github.com/projectdiscovery/nuclei/commit/22aedebe5d9c128988d57cc9623b9828cbe58e80 | 2026-11-03 | fix(headless): normalize IPv4-mapped IPv6 host forms for -exclude-hosts and -lna (#7982) | SSRF | CWE-918 | high | estimate | classifier | pkg/protocols/common/protocolstate/headless.go | none | recurring_pattern | — | no | — |
 | 1c0f77d28ed639a34c2036fa23c7503ffac0bf27 | https://github.com/projectdiscovery/nuclei/commit/1c0f77d28ed639a34c2036fa23c7503ffac0bf27 | 2026-10-18 | fix(js/net): enforce network policy on proxied target in JS net dial | SSRF | CWE-918 | high | estimate | classifier | pkg/js/libs/net/net.go | none | first_seen | — | no | — |
+| d43c1f547f98ac56654f4335ad20af0cca4c229c | https://github.com/projectdiscovery/nuclei/commit/d43c1f547f98ac56654f4335ad20af0cca4c229c | 2026-10-13 | fix(headless): canonicalize IPv4-mapped IPv6 literals and re-validate dial targets | SSRF | CWE-918 | high | estimate | classifier | pkg/protocols/common/protocolstate/headless.go | none | first_seen | — | no | — |
 | d9dabbb4a19e897a6bc12334a030a43035b27b73 | https://github.com/projectdiscovery/nuclei/commit/d9dabbb4a19e897a6bc12334a030a43035b27b73 | 2026-10-12 | fix(headless): enforce network policy on ws and wss schemes (#7867) | SSRF | CWE-918 | medium | estimate | classifier | pkg/protocols/common/protocolstate/headless.go | none | first_seen | — | no | — |
 | 9de96e4dda5a03da963b9ae6582f03ea55791a76 | https://github.com/projectdiscovery/nuclei/commit/9de96e4dda5a03da963b9ae6582f03ea55791a76 | 2026-08-04 | feat(templates): bind js execution to verified content | Code Execution | CWE-94 | high | advisory | classifier | pkg/protocols/javascript/js.go | CVE-2026-92718 | first_seen | — | no | — |
 | a20aa260245e5db889c5a421d4a65aeb2a64bf46 | https://github.com/projectdiscovery/nuclei/commit/a20aa260245e5db889c5a421d4a65aeb2a64bf46 | 2026-08-03 | Fix pprof/auth exposure on http-api-endpoint and harden file permissions | Information Disclosure | CWE-200 | high | estimate | classifier | internal/httpapi/apiendpoint.go | none | first_seen | — | no | — |
 | ccbfb12bd01447ba25f6e755dfb2bee677736da6 | https://github.com/projectdiscovery/nuclei/commit/ccbfb12bd01447ba25f6e755dfb2bee677736da6 | 2026-06-30 | refactor(protocols): template rendering boundary (#7499) | Code Execution | CWE-94 | medium | advisory | classifier | pkg/fuzz/execute.go | CVE-2026-76805 | first_seen | — | no | — |
+| fac0b7196d2fbca56c8af8ff8e1899c111041a37 | https://github.com/projectdiscovery/nuclei/commit/fac0b7196d2fbca56c8af8ff8e1899c111041a37 | 2026-07-03 | feat(templates): require signatures for javascript templates (#7514) | Signature Verification Bypass | CWE-347 | high | advisory | classifier | pkg/catalog/loader/loader.go | CVE-2026-76819 | first_seen | — | no | — |
 | 9def9af7e3f7ebcf5cd561c37b623b9999ee7572 | https://github.com/projectdiscovery/nuclei/commit/9def9af7e3f7ebcf5cd561c37b623b9999ee7572 | 2026-06-24 | fix(js): respect network policy before dialing ldap (#7494) | SSRF | CWE-918 | high | estimate | classifier | pkg/js/libs/ldap/ldap.go | none | first_seen | — | no | — |
-| 68daef44a7eafd41c39690924620e418762909ef | https://github.com/projectdiscovery/nuclei/commit/68daef44a7eafd41c39690924620e418762909ef | 2026-06-23 | fix(js): escape dbname in lib/pq URL (#7479) | Certificate Validation Bypass | CWE-295 | high | estimate | classifier | pkg/js/libs/postgres/postgres.go | none | first_seen | — | no | — |
+| 3a8b65cb45f121fcdf418f60e5177ed9f250c122 | https://github.com/projectdiscovery/nuclei/commit/3a8b65cb45f121fcdf418f60e5177ed9f250c122 | 2026-06-24 | fix(js): reject unsandboxed ccache writes in krbforge (#7482) | Sandbox Escape | CWE-693 | high | estimate | classifier | pkg/js/libs/krbforge/krbforge.go | none | first_seen | — | no | — |
+| 68daef44a7eafd41c39690924620e418762909ef | https://github.com/projectdiscovery/nuclei/commit/68daef44a7eafd41c39690924620e418762909ef | 2026-06-23 | fix(js): escape dbname in lib/pq URL (#7479) | SQL Injection | CWE-89 | high | estimate | classifier | pkg/js/libs/postgres/postgres.go | none | first_seen | — | no | — |
 | 1c440e755a97471c56fb0276ee8a8c4132974645 | https://github.com/projectdiscovery/nuclei/commit/1c440e755a97471c56fb0276ee8a8c4132974645 | 2026-06-19 | check code template signature before dast load (#7472) | Signature Verification Bypass | CWE-347 | medium | advisory | advisory | pkg/catalog/loader/loader.go | CVE-2026-76802 | first_seen | — | no | — |
 | 9611926a9a1ca99e8ed554d1b26fbeff60e06368 | https://github.com/projectdiscovery/nuclei/commit/9611926a9a1ca99e8ed554d1b26fbeff60e06368 | 2026-06-19 | gate mysql allowAllFiles behind -lfa (#7473) | Arbitrary File Access | CWE-22 | medium | advisory | classifier | pkg/js/libs/mysql/mysql_private.go | CVE-2026-76803 | first_seen | — | no | — |
 | 20cbf0bd73893c1270582c9778b6b26a5cb11206 | https://github.com/projectdiscovery/nuclei/commit/20cbf0bd73893c1270582c9778b6b26a5cb11206 | 2026-06-04 | refactor: use path-aware filesystem containment checks (#7420) | Path Traversal | CWE-22 | high | estimate | classifier | pkg/reporting/exporters/markdown/markdown.go | none | first_seen | — | no | — |
@@ -264,3 +280,49 @@ Same in every row:
 | d2217320162d5782ca7cb95bef9dda17063818f3 | https://github.com/projectdiscovery/nuclei/commit/d2217320162d5782ca7cb95bef9dda17063818f3 | 2026-03-16 | fix(expressions): only eval template-authored expressions (#7221) | Code Execution | CWE-94 | high | advisory | classifier | pkg/protocols/common/expressions/expressions.go | CVE-2026-41282, CVE-2026-41645 | first_seen | — | no | — |
 | 0da993afe6d41b4b1b814e8fad23a2acba13c60a | https://github.com/projectdiscovery/nuclei/commit/0da993afe6d41b4b1b814e8fad23a2acba13c60a | 2024-08-19 | Merge commit from fork | Signature Verification Bypass | CWE-347 | high | advisory | classifier | pkg/templates/signer/tmpl_signer.go | CVE-2024-43405 | first_seen | — | no | — |
 | e86f38299765b82ad724fdb701557e0eaff3884d | https://github.com/projectdiscovery/nuclei/commit/e86f38299765b82ad724fdb701557e0eaff3884d | 2024-03-01 | validate code template in workflows (#4822) | Code Execution | CWE-94 | high | advisory | advisory | pkg/templates/workflows.go | CVE-2024-27920 | first_seen | — | no | — |
+| e5154d362af900e83b30fb79028bfab1a7f0c648 | https://github.com/projectdiscovery/nuclei/commit/e5154d362af900e83b30fb79028bfab1a7f0c648 | 2023-07-14 | fixing payload load (#3927) | Arbitrary File Access | CWE-22 | high | advisory | classifier | v2/pkg/protocols/common/generators/load.go | CVE-2023-37896 | first_seen | — | no | — |
+
+### Fix details
+
+- 58ca1b55bd `pkg/templates/compile.go` · sink `cachedTemplateVerificationIsTrusted` · fix: cryptographic verification
+- 875b2293 `pkg/protocols/http/raw/raw.go` · sink raw request annotation parsing · fix: input validation
+- 4fed40f75a `pkg/fuzz/execute.go` · sink `rule.evaluateVarsWithInteractsh` · fix: safe parser configuration
+- 9b519d2264 `pkg/protocols/http/build_request.go` · sink raw request rendering · fix: render self-contained raw requests once
+- 82d5a8acc2 `pkg/reporting/exporters/es/elasticsearch.go` · sink `DialTLS` · fix: cryptographic verification
+- 22aedebe5d `pkg/protocols/common/protocolstate/headless.go` · sink `isValidHost` · fix: canonicalization before validation
+- 1c0f77d28e `pkg/js/libs/net/net.go` · sink `dialHTTPProxy` · fix: input validation
+- d43c1f547f `pkg/protocols/common/protocolstate/headless.go` · sink `net.DialTimeout` · fix: canonicalization before validation
+- d9dabbb4a1 `pkg/protocols/common/protocolstate/headless.go` · sink `isValidHost` · fix: canonicalization before validation
+- 9de96e4dda `pkg/protocols/javascript/js.go` · sink init and request execution · fix: cryptographic verification
+- a20aa26024 `internal/httpapi/apiendpoint.go` · sink `http.ListenAndServe` · fix: authentication verification
+- ccbfb12bd0 `pkg/fuzz/execute.go` · sink `expressions.Evaluate` · fix: sandbox isolation
+- fac0b7196d `pkg/catalog/loader/loader.go` · sink `t.HasJavascriptRequest` · fix: cryptographic verification
+- 9def9af7e3 `pkg/js/libs/ldap/ldap.go` · sink network policy dial · fix: input validation
+- 3a8b65cb45 `pkg/js/libs/krbforge/krbforge.go` · sink `OutputFile` · fix: sandbox isolation
+- 68daef44a7 `pkg/js/libs/postgres/postgres.go` · sink `fmt.Sprintf` (library call — the operation around it is the sink) · fix: context-aware output escaping
+- 1c440e755a `pkg/catalog/loader/loader.go` · sink code template DAST load · fix: cryptographic verification
+- 9611926a9a `pkg/js/libs/mysql/mysql_private.go` · sink `sql.Open` · fix: sandbox isolation
+- 20cbf0bd73 `pkg/reporting/exporters/markdown/markdown.go` · sink `filepath.Join` · fix: canonicalization before validation
+- 1aff867491 `pkg/utils/telnetmini/ntlm.go` · sink NTLM challenge slice indexing · fix: length validation
+- 6c803c74d1 `pkg/protocols/common/expressions/expressions.go` · sink `expressions.Evaluate` · fix: allowlist enforcement
+- 6f2ade6a9b `pkg/js/compiler/pool.go` · sink `require.DefaultSourceLoader` · fix: sandbox isolation
+- d221732016 `pkg/protocols/common/expressions/expressions.go` · sink `FindExpressions` · fix: allowlist enforcement
+- 0da993afe6 `pkg/templates/signer/tmpl_signer.go` · sink `os.ReadFile` · fix: cryptographic verification
+- e86f382997 `pkg/templates/workflows.go` · sink workflow code template load · fix: allowlist enforcement
+- e5154d362a `v2/pkg/protocols/common/generators/load.go` · sink `loadPayloads` · fix: sandbox isolation
+
+## Known advisories
+
+- CVE-2026-92718 — Untrusted JavaScript template code could execute before signature verification. Fixed in 9de96e4dda.
+- CVE-2026-76819 / GHSA-vxg7-f2jj-jmqm (high 8.6, CWE-94, CWE-787, published 2026-07-16) — Arbitrary Code Execution via Goja JavaScript Engine Vulnerability. A vulnerability in the Goja JavaScript engine used by Nuclei's `javascript:` protocol allows arbitrary native code execution on the scanner. Fixed in fac0b7196d.
+- CVE-2026-76805 / GHSA-jpvm-9frm-hjcq (medium 5.3, CWE-200, published 2026-09-22) — Environment Variable Disclosure via Response-Derived Data in DAST/Fuzz Mode. A malicious target server can trigger disclosure of environment variables through DAST/fuzz expression evaluation. Fixed in ccbfb12bd0 and d221732016.
+- CVE-2026-76803 / GHSA-xhmx-w2j4-rw3q (medium 5.3, CWE-284, published 2026-07-16) — Local File Read via MySQL Client Sandbox Bypass. The JavaScript MySQL client allows arbitrary local file reads that bypass `-allow-local-file-access` (`-lfa`). Fixed in 9611926a9a.
+- CVE-2026-76802 / GHSA-jpf4-98qj-qr67 (medium 4.7, CWE-78, published 2026-07-16) — Arbitrary Command Execution via DAST Code Signature Bypass. Code templates could load in DAST mode before signature validation. Fixed in 1c440e755a.
+- CVE-2026-76804 / GHSA-qgw5-7j4f-fg97 (medium 5.5, CWE-284, published 2026-07-16) — Local File Read via Workflow File-Protocol Gate Bypass. A workflow could reach the file protocol without the `-file` gate. Not linked to a fix commit in this history.
+- CVE-2026-41645 / GHSA-jm34-66cf-qpvr (medium 5.3, CWE-94, published 2026-04-18) — Environment variable disclosure via Response-Derived DSL Expressions. Fixed in d221732016 and 6c803c74d1.
+- CVE-2026-41646 / GHSA-29rg-wmcw-hpf4 (medium 5.5, CWE-284, published 2026-04-18) — Local File Read via require() Module Loader Bypass. Fixed in 6f2ade6a9b.
+- CVE-2026-41282 — Related expression evaluation advisory fixed in d221732016 and 6c803c74d1.
+- CVE-2024-43405 / GHSA-7h5p-mmpp-hgmm (high 7.4, CWE-78, published 2024-09-04) — Nuclei Template Signature Verification Bypass. A vulnerability allowed an attacker to bypass template signature verification. Fixed in 0da993afe6.
+- CVE-2024-40641 / GHSA-c3q9-c27p-cw9h (high 7.4, CWE-78, published 2024-07-17) — Unsigned code template execution through workflows in projectdiscovery/nuclei. Not linked to a fix commit in this history.
+- CVE-2024-27920 / GHSA-w5wx-6g2r-r78q (high 7.4, CWE-78, published 2024-03-15) — Unsigned code template execution through workflows. Fixed in e86f382997.
+- CVE-2023-37896 / GHSA-2xx4-jj5v-6mff (medium 5.9, CWE-22, published 2023-08-04) — Nuclei < 2.9.9 Sandbox restriction bypass. Fixed in e5154d362a.
