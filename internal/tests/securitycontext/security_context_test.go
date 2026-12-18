@@ -9,13 +9,28 @@ import (
 	"testing"
 )
 
+func readFile(t *testing.T, path string) string {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read %s: %v", path, err)
+	}
+	return strings.ReplaceAll(string(data), "\r\n", "\n")
+}
+
 func readContext(t *testing.T) string {
 	t.Helper()
-	data, err := os.ReadFile(filepath.Join("..", "..", "..", "SECURITY_CONTEXT.md"))
-	if err != nil {
-		t.Fatalf("read SECURITY_CONTEXT.md: %v", err)
+	return readFile(t, filepath.Join("..", "..", "..", "SECURITY_CONTEXT.md"))
+}
+
+func TestReadFileNormalizesCRLF(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "context.md")
+	if err := os.WriteFile(path, []byte("line one\r\nline two\r\n"), 0o600); err != nil {
+		t.Fatal(err)
 	}
-	return string(data)
+	if got := readFile(t, path); got != "line one\nline two\n" {
+		t.Fatalf("readFile normalized to %q", got)
+	}
 }
 
 func section(t *testing.T, content, start, end string) string {
