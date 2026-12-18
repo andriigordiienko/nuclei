@@ -47,15 +47,24 @@ func TestRestoresShippedFixesAdvisoriesAndDetails(t *testing.T) {
 			t.Errorf("restored fix %s missing from security fix rows", commit)
 		}
 	}
-	advisories := section(t, content, "## Known advisories", "")
 	advStart := strings.Index(content, "## Known advisories")
 	if advStart < 0 {
 		t.Fatal("known advisories section missing")
 	}
-	advisories = content[advStart:]
+	advisories := content[advStart:]
 	for _, cve := range []string{"CVE-2026-76819", "CVE-2026-76804", "CVE-2024-40641", "CVE-2023-37896"} {
 		if !strings.Contains(advisories, cve) {
 			t.Errorf("restored advisory %s missing from known advisories", cve)
+		}
+	}
+	for _, advisory := range []string{
+		"CVE-2026-76819 / GHSA-vxg7-f2jj-jmqm (high 8.6, CWE-94, CWE-787, published 2026-07-16) — Arbitrary Code Execution via Goja JavaScript Engine Vulnerability.",
+		"CVE-2026-76804 / GHSA-qgw5-7j4f-fg97 (medium 5.5, CWE-284, published 2026-07-16) — Local File Read via Workflow File-Protocol Gate Bypass.",
+		"CVE-2024-40641 / GHSA-c3q9-c27p-cw9h (high 7.4, CWE-78, published 2024-07-17) — Unsigned code template execution through workflows in projectdiscovery/nuclei. Not linked to a fix commit in this history.",
+		"CVE-2023-37896 / GHSA-2xx4-jj5v-6mff (medium 5.9, CWE-22, published 2023-08-04) — Nuclei < 2.9.9 Sandbox restriction bypass. Fixed in e5154d362a.",
+	} {
+		if !strings.Contains(advisories, advisory) {
+			t.Errorf("restored advisory description %q missing", advisory)
 		}
 	}
 	for _, detail := range []string{
@@ -137,6 +146,26 @@ func TestClassesMatchFixRows(t *testing.T) {
 	}
 }
 
+func TestFixRowsNewestFirst(t *testing.T) {
+	content := readContext(t)
+	rows := section(t, content, "## Security fix rows", "### Fix details")
+	prevDate := ""
+	for _, line := range strings.Split(rows, "\n") {
+		if !strings.Contains(line, "/commit/") || !strings.HasPrefix(line, "|") {
+			continue
+		}
+		cols := strings.Split(line, "|")
+		if len(cols) < 5 {
+			t.Fatalf("malformed fix row: %q", line)
+		}
+		date := strings.TrimSpace(cols[3])
+		if prevDate != "" && date > prevDate {
+			t.Errorf("fix row %s date %s is newer than previous %s", strings.TrimSpace(cols[1]), date, prevDate)
+		}
+		prevDate = date
+	}
+}
+
 func TestCorrectedEntries(t *testing.T) {
 	content := readContext(t)
 	if !strings.Contains(content, "- Newest cve: CVE-2026-76805") {
@@ -177,10 +206,15 @@ func TestVulnerableDependenciesAndContributors(t *testing.T) {
 			t.Errorf("missing %q", want)
 		}
 	}
-	if strings.Contains(content, "Checked, none or zero: contributors total") {
-		t.Error("contributors total should not be reported as checked none or zero")
-	}
-	if strings.Contains(content, "contributors with write access, leaked push access") {
-		t.Error("contributors with write access should not be reported as checked none or zero")
+	for _, line := range strings.Split(content, "\n") {
+		if !strings.HasPrefix(line, "- Checked, none or zero:") {
+			continue
+		}
+		if strings.Contains(line, "contributors total") {
+			t.Error("contributors total should not be reported as checked none or zero")
+		}
+		if strings.Contains(line, "contributors with write access") {
+			t.Error("contributors with write access should not be reported as checked none or zero")
+		}
 	}
 }
