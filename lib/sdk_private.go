@@ -332,12 +332,14 @@ func (e *NucleiEngine) init(ctx context.Context) error {
 		e.httpxClient = nucleiUtils.GetInputLivenessChecker(client)
 	}
 
-	// Only Happens once regardless how many times this function is called
-	// This will update ignore file to filter out templates with weak matchers to avoid false positives
-	// and also upgrade templates to latest version if available
-	installer.NucleiSDKVersionCheck()
-
+	// The version check asks api.pdtm.sh for the latest releases and sends a
+	// machine id, so DisableUpdateCheck turns it off along with the rest of
+	// the update machinery.
 	if DefaultConfig.CanCheckForUpdates() {
+		// Only Happens once regardless how many times this function is called
+		// This will update ignore file to filter out templates with weak matchers to avoid false positives
+		// and also upgrade templates to latest version if available
+		installer.NucleiSDKVersionCheck()
 		return e.processUpdateCheckResults()
 	}
 	return nil
